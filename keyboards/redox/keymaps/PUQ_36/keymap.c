@@ -43,6 +43,20 @@ enum os_mode
   LINUX
 };
 
+const uint16_t PROGMEM lwin_combo[] = {DE_H, DE_U, COMBO_END};
+const uint16_t PROGMEM rwin_combo[] = {DE_M, DE_S, COMBO_END};
+const uint16_t PROGMEM fn_combo[] = {DE_P, DE_U, COMBO_END};
+const uint16_t PROGMEM fnos_combo[] = {DE_M, DE_F, COMBO_END};
+const uint16_t PROGMEM caps_combo[] = {DE_E, DE_R, COMBO_END};
+
+combo_t key_combos[] = {
+    COMBO(rwin_combo, KC_RWIN),
+    COMBO(lwin_combo, KC_LWIN),
+    COMBO(fn_combo, TO(_FK)),
+    COMBO(fnos_combo, OSL(_FK)),
+    //COMBO(caps_combo, QK_CAPS_WORD_TOGGLE),
+};
+
 enum os_mode mode = WINDOWS;
 uint16_t delay = 0;
 uint16_t last_key_pressed = KC_NO;
@@ -262,7 +276,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      _______ ,KC_ESC  ,KC_TAB  ,KC_INS  ,KC_ENT  ,KC_RTAB ,_______ ,_______ ,        _______ ,_______ ,XXXXXXX ,KC_1    ,KC_2    ,KC_3    ,KC_APP  ,_______ ,
   //├────────┼────────┼──r─────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
-     _______ ,_______ ,_______ ,_______ ,     _______ ,    _______ ,_______ ,        _______ ,_______ ,    KC_RWIN ,     _______ ,_______ ,_______ ,_______
+     _______ ,_______ ,_______ ,_______ ,     _______ ,    _______ ,_______ ,        _______ ,_______ ,    _______ ,     _______ ,_______ ,_______ ,_______
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
   ),
 
