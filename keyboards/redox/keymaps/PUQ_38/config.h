@@ -33,6 +33,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //#define TAPPING_TERM 175
 //#define HOLD_ON_OTHER_KEY_PRESS_PER_KEY
 
+#define DYNAMIC_MACRO_DELAY 20
+
 #undef RGBLED_NUM
 #define RGBLIGHT_ANIMATIONS
 #define RGBLIGHT_LED_COUNT 14

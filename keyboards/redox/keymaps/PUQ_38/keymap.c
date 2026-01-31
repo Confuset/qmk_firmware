@@ -11,7 +11,7 @@
 #define _SYM 1
 #define _NAV 2
 #define _FK 3
-#define _QWZ 4
+#define _FPS 4
 
 #define KC_RTAB S(KC_TAB)
 
@@ -32,9 +32,6 @@ enum custom_keycodes
   D_30,
   D_40,
   D_50,
-  HL_R,   //reinforce
-  HL_ECB, //eagle cluster bomb
-  HL_EAT, //expandble anti tank
 };
 
 enum os_mode
@@ -184,34 +181,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record)
 
 		case KC_RSFT:
 			return true;
-
-		case HL_R:
-			register_code(KC_LCTL);
-			tap_key(KC_UP);
-			tap_key(KC_DOWN);
-			tap_key(KC_RIGHT);
-			tap_key(KC_LEFT);
-			tap_key(KC_UP);
-			unregister_code(KC_LCTL);
-
-		case HL_ECB:
-			register_code(KC_LCTL);
-			tap_key(KC_UP);
-			tap_key(KC_RIGHT);
-			tap_key(KC_DOWN);
-			tap_key(KC_DOWN);
-			tap_key(KC_RIGHT);
-			unregister_code(KC_LCTL);
-
-		case HL_EAT:
-			register_code(KC_LCTL);
-			tap_key(KC_DOWN);
-			tap_key(KC_DOWN);
-			tap_key(KC_LEFT);
-			tap_key(KC_UP);
-			tap_key(KC_RIGHT);
-			unregister_code(KC_LCTL);
-
 	}
 
 	//we only react to pressed/down events. otherwise releasing
@@ -228,11 +197,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
      QK_BOOT ,OS_MODE ,D_20    ,D_30    ,D_40    ,D_50    ,                                            XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,QK_BOOT ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     XXXXXXX ,DE_P    ,DE_U    ,DIAKRIT ,DE_COMM ,DE_Q    ,XXXXXXX ,                          XXXXXXX ,DE_G    ,DE_C    ,DE_L    ,DE_M    ,DE_F    ,DF(_QWZ),
+     DF(_FPS),DE_P    ,DE_U    ,DIAKRIT ,DE_COMM ,DE_Q    ,XXXXXXX ,                          XXXXXXX ,DE_G    ,DE_C    ,DE_L    ,DE_M    ,DE_F    ,DF(_FPS),
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      KC_LWIN ,DE_H    ,DE_I    ,KC_E    ,KC_A    ,DE_O    ,XXXXXXX ,                          XXXXXXX ,DE_D    ,KC_T    ,KC_R    ,DE_N    ,DE_S    ,KC_RWIN ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     KC_LWIN ,DE_K    ,DE_Y    ,DE_DOT  ,DE_SCLN ,DE_X    ,XXXXXXX ,XXXXXXX ,        XXXXXXX ,XXXXXXX ,DE_J    ,DE_V    ,DE_W    ,DE_B    ,DE_Z    ,KC_RWIN ,
+     XXXXXXX ,DE_K    ,DE_Y    ,DE_DOT  ,DE_SCLN ,DE_X    ,XXXXXXX ,XXXXXXX ,        XXXXXXX ,XXXXXXX ,DE_J    ,DE_V    ,DE_W    ,DE_B    ,DE_Z    ,XXXXXXX ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
      XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,     KC_LSFT ,    MO(_NAV),KC_LCTL ,        KC_LALT ,MO(_SYM),    KC_SPC  ,     XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
@@ -280,17 +249,17 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
   ),
 
-  [_QWZ] = LAYOUT(
+  [_FPS] = LAYOUT(
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
-     QK_BOOT ,KC_ESC  ,DE_1    ,DE_2    ,DE_3    ,DE_4    ,                                            XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,QK_BOOT ,
+     XXXXXXX ,KC_ESC  ,DE_1    ,DE_2    ,DE_3    ,DE_4    ,                                            XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     XXXXXXX ,KC_TAB  ,DE_Q    ,DE_W    ,DE_E    ,DE_R    ,XXXXXXX ,                          XXXXXXX ,XXXXXXX ,DM_REC1 ,KC_UP   ,DM_REC2 ,XXXXXXX ,DF(_PUQ),
+     DF(_PUQ),KC_TAB  ,DE_Q    ,DE_W    ,DE_E    ,DE_R    ,DM_REC1 ,                          XXXXXXX ,XXXXXXX ,DM_REC1 ,KC_UP   ,DM_REC2 ,XXXXXXX ,XXXXXXX ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     XXXXXXX ,KC_LSFT ,DE_A    ,DE_S    ,DE_D    ,DE_F    ,XXXXXXX ,                          XXXXXXX ,XXXXXXX ,KC_LEFT ,KC_DOWN ,KC_RIGHT,DM_RSTP ,XXXXXXX ,
+     KC_LWIN ,KC_LSFT ,DE_A    ,DE_S    ,DE_D    ,DE_F    ,DM_REC2 ,                          XXXXXXX ,XXXXXXX ,KC_LEFT ,KC_DOWN ,KC_RIGHT,DM_RSTP ,XXXXXXX ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      XXXXXXX ,KC_LCTL ,DE_Y    ,DE_X    ,DE_C    ,DE_V    ,DM_PLY1 ,DM_PLY2 ,        XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
-     XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,     HL_R    ,    HL_ECB  ,HL_EAT  ,        XXXXXXX ,XXXXXXX ,    XXXXXXX      ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX
+     XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,     KC_LALT ,    KC_SPC  ,KC_RCTL ,        XXXXXXX ,XXXXXXX ,    XXXXXXX      ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
   ),
 };
