@@ -253,11 +253,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                                           ┌────────┬────────┬────────┬────────┬────────┬────────┐
      XXXXXXX ,KC_ESC  ,DE_1    ,DE_2    ,DE_3    ,DE_4    ,                                            XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐                         ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     DF(_PUQ),KC_TAB  ,DE_Q    ,DE_W    ,DE_E    ,DE_R    ,DM_REC1 ,                          XXXXXXX ,XXXXXXX ,DM_REC1 ,KC_UP   ,DM_REC2 ,XXXXXXX ,XXXXXXX ,
+     DF(_PUQ),KC_TAB  ,DE_Q    ,DE_W    ,DE_E    ,DE_R    ,DE_5    ,                          XXXXXXX ,XXXXXXX ,DM_REC1 ,KC_UP   ,DM_REC2 ,XXXXXXX ,XXXXXXX ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┤                         ├────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     KC_LWIN ,KC_LSFT ,DE_A    ,DE_S    ,DE_D    ,DE_F    ,DM_REC2 ,                          XXXXXXX ,XXXXXXX ,KC_LEFT ,KC_DOWN ,KC_RIGHT,DM_RSTP ,XXXXXXX ,
+     KC_LWIN ,KC_LSFT ,DE_A    ,DE_S    ,DE_D    ,DE_F    ,DE_6    ,                          XXXXXXX ,XXXXXXX ,KC_LEFT ,KC_DOWN ,KC_RIGHT,DM_RSTP ,XXXXXXX ,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┐       ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     XXXXXXX ,KC_LCTL ,DE_Y    ,DE_X    ,DE_C    ,DE_V    ,DM_PLY1 ,DM_PLY2 ,        XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,
+     XXXXXXX ,KC_LCTL ,DE_Y    ,DE_X    ,DE_C    ,DE_V    ,DE_7    ,DE_8    ,        XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,
   //├────────┼────────┼────────┼────────┼────┬───┴────┬───┼────────┼────────┤       ├────────┼────────┼───┬────┴───┬────┼────────┼────────┼────────┼────────┤
      XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX ,     KC_LALT ,    KC_SPC  ,KC_RCTL ,        XXXXXXX ,XXXXXXX ,    XXXXXXX      ,XXXXXXX ,XXXXXXX ,XXXXXXX ,XXXXXXX
   //└────────┴────────┴────────┴────────┘    └────────┘   └────────┴────────┘       └────────┴────────┘   └────────┘    └────────┴────────┴────────┴────────┘
